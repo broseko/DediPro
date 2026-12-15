@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f4;
+  --fl: #ffffff;
+  --text: #2b1d16;
+  --leise: #5f4b40;
+  --linie: #d9cbc1;
+  --akzent: #6b3e26;
+  --akzent-text: #ffffff;
+  --fehler: #b00020;
+  --ok: #1e6b35;
+  --hinweis: #fff3d6;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17110e;
+    --fl: #221a16;
+    --text: #f2e9e3;
+    --leise: #c9b8ad;
+    --linie: #4a3a31;
+    --akzent: #e0a47c;
+    --akzent-text: #1b120d;
+    --fehler: #ff8a80;
+    --ok: #8fd6a2;
+    --hinweis: #3a2e1a;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+.sprung { position: absolute; left: -9999px; }
+.sprung:focus { left: 8px; top: 8px; background: var(--fl); padding: 8px; z-index: 10; }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+
+.kopf { background: var(--akzent); color: var(--akzent-text); padding: 16px; }
+.kopf h1 { margin: 0; font-size: 1.6rem; }
+.kopf p { margin: 0; opacity: .9; font-size: .9rem; }
+
+nav { background: var(--fl); border-bottom: 1px solid var(--linie); overflow-x: auto; position: sticky; top: 0; z-index: 5; }
+nav ul { display: flex; gap: 4px; margin: 0 auto; padding: 6px 8px; list-style: none; max-width: 860px; }
+nav a { display: block; padding: 10px 12px; min-height: 44px; color: var(--text); text-decoration: none; border-radius: 8px; white-space: nowrap; }
+nav a[aria-current='page'] { background: var(--akzent); color: var(--akzent-text); font-weight: 600; }
+
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+main:focus { outline: none; }
+h2 { margin-top: 0; }
+a { color: var(--akzent); }
+
+.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.feld { display: flex; flex-direction: column; gap: 4px; }
+.feld label, legend { font-weight: 600; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input, select, textarea {
+  width: 100%; min-height: 44px; padding: 8px 10px; background: var(--fl);
+  border: 1px solid var(--leise); border-radius: 8px;
+}
+small, .klein { color: var(--leise); font-size: .88rem; }
+.fehler { color: var(--fehler); font-size: .9rem; font-weight: 600; }
+.ok { color: var(--ok); font-weight: 600; }
+.fehlerhaft input, .fehlerhaft select { border: 2px solid var(--fehler); }
+
+fieldset { border: 1px solid var(--linie); border-radius: var(--radius); margin: 16px 0; padding: 8px 12px 12px; }
+fieldset.fehlerhaft { border: 2px solid var(--fehler); }
+.reihe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.knoepfe input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.knoepfe label {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; cursor: pointer;
+  border: 2px solid var(--linie); border-radius: 999px; background: var(--fl); font-weight: 500;
+}
+.knoepfe input:checked + label { background: var(--akzent); color: var(--akzent-text); border-color: var(--akzent); }
+.knoepfe input:focus-visible + label { outline: 3px solid var(--akzent); outline-offset: 2px; }
+
+button {
+  min-height: 44px; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  border: 2px solid var(--akzent); background: var(--fl); color: var(--akzent); font-weight: 600;
+}
+button.primaer { background: var(--akzent); color: var(--akzent-text); }
+button.still { border-color: transparent; text-decoration: underline; }
+form > button.primaer { margin-top: 12px; width: 100%; }
+@media (min-width: 600px) { form > button.primaer { width: auto; } }
+
+.herkunft { margin: 12px 0; }
+.hinweis { background: var(--hinweis); padding: 10px 12px; border-radius: 8px; }
+.ergebnis, .kasten { background: var(--fl); border: 1px solid var(--linie); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+.ergebnis:focus { outline: 3px solid var(--akzent); }
+.ergebnis h3, .kasten h3 { margin-top: 0; }
+
+.liste { list-style: none; padding: 0; display: grid; gap: 10px; }
+.karte { background: var(--fl); border: 1px solid var(--linie); border-radius: var(--radius); padding: 12px; }
+.karte p { margin: 4px 0; }
+.karte-kopf { display: flex; justify-content: space-between; gap: 8px; }
+.blass { opacity: .7; }
+.marke { font-size: .8rem; border: 1px solid var(--leise); border-radius: 999px; padding: 0 8px; }
+.leer { color: var(--leise); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
