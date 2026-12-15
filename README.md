@@ -30,4 +30,10 @@ Zum Ausprobieren unter **Sichern → Beispieldaten laden** erfundene Bezüge ein
 | `src/store.ts` | Speichern im Browser, Import-Prüfung, vorbelegte Setups |
 | `public/` | Manifest, Service Worker (nur App-Hülle), Icons |
 
-Die App ist installierbar (PWA) und läuft danach auch offline. Für die Installation aufs Handy muss sie über HTTPS ausgeliefert werden.
+## Veröffentlichung
+
+Jeder Push auf `main` baut die App, führt Tests und `npm audit` aus und veröffentlicht sie über GitHub Pages (`.github/workflows/pages.yml`):
+https://broseko.github.io/dedipro/
+
+Die Seite ist öffentlich erreichbar. Die Daten bleiben trotzdem nur im Browser des jeweiligen Geräts.
+Auf dem Handy im Browser öffnen und „Zum Startbildschirm hinzufügen“ bzw. „App installieren“ wählen; danach läuft sie auch offline.
