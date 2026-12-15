@@ -33,7 +33,7 @@ Zum Ausprobieren unter **Sichern → Beispieldaten laden** erfundene Bezüge ein
 ## Veröffentlichung
 
 Jeder Push auf `main` baut die App, führt Tests und `npm audit` aus und veröffentlicht sie über GitHub Pages (`.github/workflows/pages.yml`):
-https://broseko.github.io/dedipro/
+https://broseko.github.io/DediPro/
 
 Die Seite ist öffentlich erreichbar. Die Daten bleiben trotzdem nur im Browser des jeweiligen Geräts.
 Auf dem Handy im Browser öffnen und „Zum Startbildschirm hinzufügen“ bzw. „App installieren“ wählen; danach läuft sie auch offline.
