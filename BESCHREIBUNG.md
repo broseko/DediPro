@@ -1,6 +1,6 @@
 # DediPro – Projektbeschreibung
 
-Fassung 4 · 15.12.2026 · Grundlage: Artefakt „DediPro – Projektbeschreibung“, Fassung 2
+Fassung 5 · 15.12.2026 · Grundlage: Artefakt „DediPro – Projektbeschreibung“, Fassung 2
 
 ## Ziel
 DediPro macht Espresso- und Americano-Bezüge reproduzierbar: Nach jedem misslungenen Bezug schlägt die App genau eine Änderung vor, gute Bezüge werden als Rezept gespeichert.
@@ -13,7 +13,7 @@ Die Kaffeezubereitung läuft nach grober Schätzung. Ein guter Bezug lässt sich
 
 ## Beteiligte
 - **Rolle:** eine (Barista) – erfasst, bewertet, entscheidet. Keine Namen, keine Konten.
-- **Zielgruppe:** [OFFEN, siehe Offen Nr. 4]
+- **Zielgruppe:** [OFFEN, siehe Offen Nr. 3]
 - **Setups** (vorbelegt, Werte änderbar, keine weiteren anlegbar):
   - Setup A: De'Longhi Dedica + KitchenAid-Mühle
   - Setup B: Profitec GO + Mühle (Modell folgt)
@@ -66,6 +66,7 @@ Die Kaffeezubereitung läuft nach grober Schätzung. Ein guter Bezug lässt sich
 | Wassertemperatur | Nein | °C, nur Americano |
 | Geschmack | Ja nach dem Bezug | Auswahl: sauer, bitter, ausgewogen |
 | Bewertung | Ja nach dem Bezug | Daumen hoch/runter, unter der Geschmacksauswahl |
+| Intensität | Nein | zu dünn, zu kräftig; nur bei ausgewogen + Daumen runter |
 | Übernommene Änderung | – | wird gespeichert |
 | Notiz | Nein | Text, max. 200 Zeichen |
 | Zeitpunkt | – | beim Speichern gesetzt |
@@ -94,14 +95,14 @@ Die App nimmt die erste vorhandene Quelle und zeigt sie an:
 - **R2 Eine Änderung:** Wenn ein Vorschlag übernommen wird, dann genau eine Größe; eine zweite Übernahme ist gesperrt.
 - **R3 Sauer:** Wenn Daumen runter, sauer und Zeit passt, dann Temperatur +1 Stufe bzw. +1 °C; ist die Temperatur am Maximum, dann Ausbeute +2 g.
 - **R4 Bitter:** Wenn Daumen runter, bitter und Zeit passt, dann Temperatur −1 Stufe bzw. −1 °C; ist sie am Minimum, dann Ausbeute −2 g.
-- **R5 Ausgewogen, aber Daumen runter:** [OFFEN, siehe Offen Nr. 2]
+- **R5 Ausgewogen, aber Daumen runter:** Wenn ausgewogen, Daumen runter und Zeit passt, dann fragt die App „zu dünn“ oder „zu kräftig“. Zu dünn → Dosis +0,5 g (Americano: Wasser −20 g). Zu kräftig → Ausbeute +2 g (Americano: Wasser +20 g). Ohne Angabe kein Vorschlag.
 - **R6 Skalengrenze:** Wenn ein Vorschlag die Skala verlassen würde, dann greift die nächste Regel bzw. der Alternativvorschlag.
 - **R7 Rezept:** Wenn Daumen hoch, dann ersetzt der Bezug das Rezept dieser Kombination.
 - **R8 Pflichtfelder:** Wenn ein Pflichtfeld fehlt oder außerhalb der Skala liegt, dann wird es markiert und der Bezug lässt sich nicht speichern.
 - **R9 Bohnenalter:** Wenn Röstdatum < 7 Tage, dann Hinweis „Bohne sehr frisch, Ergebnisse können schwanken“; wenn > 6 Wochen, dann „Bohne älter, eher feiner mahlen“; ohne Röstdatum kein Hinweis.
 - **R10 Sicherung:** Wenn seit 30 Tagen nicht exportiert wurde, dann erinnert die App daran.
 
-Beim Americano gelten dieselben Regeln für die Espresso-Basis; die Wassermenge wird nicht automatisch vorgeschlagen.
+Beim Americano gelten dieselben Regeln für die Espresso-Basis; eine Wasser-Änderung gibt es nur nach R5.
 
 **Annahme:** Regeln und Schrittweiten sind Faustregeln, an den eigenen Geräten zu prüfen.
 
@@ -124,6 +125,8 @@ Fünf bis sechs erfundene Bezüge über beide Setups und mindestens zwei Bohnen:
 - T2 zu schnell, sauer, Daumen runter → Vorschlag „feiner mahlen“, nicht Temperatur (R1).
 - T3 sauer, Zeit passt, Daumen runter → Temperatur rauf (R3).
 - T4 Americano bitter, Zeit passt, Daumen runter → Temperatur runter, kein Wasser-Vorschlag (R4).
+- T4a Americano ausgewogen, Daumen runter, „zu dünn“ → Wasser −20 g (R5).
+- T4b Espresso ausgewogen, Daumen runter, keine Intensität → kein Vorschlag (R5).
 - T5 Bezug ohne Ausbeute → nicht speicherbar (R8).
 - T6 Americano ohne Wassermenge → nicht speicherbar (R8).
 - T7 Bohne ohne Röstdatum → kein Alters-Hinweis (R9).
@@ -140,12 +143,11 @@ Fünf bis sechs erfundene Bezüge über beide Setups und mindestens zwei Bohnen:
 Keine Anmeldung, keine Cloud-Synchronisation, keine Online-Datenbank oder Schnittstelle, keine Anbindung von Maschinen oder Waagen, keine KI-Geschmacksanalyse, keine Milchschaum-Rezepte, keine Statistiken im ersten Wurf.
 
 ## Später
-Weitere Geschmacksangaben (wässrig, zu intensiv, trocken) mit eigenen Regeln, Wasser-Vorschläge für Americano; Ristretto, Lungo; Milchgetränke (nur Espresso-Basis); weitere Setups frei anlegen.
+Weitere Geschmacksangaben (wässrig, zu intensiv, trocken) mit eigenen Regeln, Ristretto, Lungo; Milchgetränke (nur Espresso-Basis); weitere Setups frei anlegen.
 
 ## Offen
 1. **Teilen mit Dritten:** Vorschlag: Export/Import nur als Sicherung, Teilen später.
-2. **Ausgewogen, aber Daumen runter:** Was schlägt die App vor (z. B. Dosis oder Ausbeute für mehr/weniger Intensität) – oder gar nichts?
-3. **Pflege:** zuständige Person und Vertretung.
-4. **Zielgruppe:** „Familienväter zwischen 30 und 55“ schließt andere aus. Vorschlag: nach Bedarf beschreiben („wenig Zeit am Morgen, will verlässlich guten Kaffee“).
-5. Mahlgrad-Skala der KitchenAid, Temperaturstufen der Dedica und Mühlenmodell Setup B am Gerät prüfen.
-6. Sobald eine zweite Person die App nutzt: Ablage und Plattform klären (Azure DevOps bzw. Freigabe für GitHub), volle Projektstruktur und Sicherheitsprüfung nachziehen.
+2. **Pflege:** zuständige Person und Vertretung.
+3. **Zielgruppe:** „Familienväter zwischen 30 und 55“ schließt andere aus. Vorschlag: nach Bedarf beschreiben („wenig Zeit am Morgen, will verlässlich guten Kaffee“).
+4. Mahlgrad-Skala der KitchenAid, Temperaturstufen der Dedica und Mühlenmodell Setup B am Gerät prüfen.
+5. Sobald eine zweite Person die App nutzt: Ablage und Plattform klären (Azure DevOps bzw. Freigabe für GitHub), volle Projektstruktur und Sicherheitsprüfung nachziehen.
