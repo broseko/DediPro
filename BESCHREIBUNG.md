@@ -1,6 +1,6 @@
 # DediPro – Projektbeschreibung
 
-Fassung 3 · 15.12.2026 · Grundlage: Artefakt „DediPro – Projektbeschreibung“, Fassung 2
+Fassung 4 · 15.12.2026 · Grundlage: Artefakt „DediPro – Projektbeschreibung“, Fassung 2
 
 ## Ziel
 DediPro macht Espresso- und Americano-Bezüge reproduzierbar: Nach jedem misslungenen Bezug schlägt die App genau eine Änderung vor, gute Bezüge werden als Rezept gespeichert.
@@ -28,7 +28,7 @@ Die Kaffeezubereitung läuft nach grober Schätzung. Ein guter Bezug lässt sich
 2. **Bei Bohnenwechsel:** Bohne erfassen (Name, Rösterei, Röstgrad, Röstdatum).
 3. **Vorbereiten:** Getränk, Setup und Bohne wählen. Die App zeigt Startwerte und ihre Herkunft.
 4. **Erfassen:** Ist-Werte eintragen, Bezug speichern.
-5. **Bewerten:** Daumen hoch → Rezept. Daumen runter → Geschmack wählen, Vorschlag (plus höchstens eine Alternative) ansehen, genau eine Änderung übernehmen.
+5. **Bewerten:** Geschmack wählen (sauer, bitter, ausgewogen), darunter Daumen hoch oder runter. Daumen hoch → Rezept. Daumen runter → Vorschlag (plus höchstens eine Alternative) ansehen, genau eine Änderung übernehmen.
 
 ## Daten
 
@@ -64,7 +64,8 @@ Die Kaffeezubereitung läuft nach grober Schätzung. Ein guter Bezug lässt sich
 | Wassermenge | Ja bei Americano | Gramm |
 | Temperatur | Nein | Stufe oder °C, je nach Setup |
 | Wassertemperatur | Nein | °C, nur Americano |
-| Bewertung, Geschmack | Ja nach dem Bezug | Daumen hoch/runter; bei runter: sauer, bitter, wässrig, zu intensiv, trocken |
+| Geschmack | Ja nach dem Bezug | Auswahl: sauer, bitter, ausgewogen |
+| Bewertung | Ja nach dem Bezug | Daumen hoch/runter, unter der Geschmacksauswahl |
 | Übernommene Änderung | – | wird gespeichert |
 | Notiz | Nein | Text, max. 200 Zeichen |
 | Zeitpunkt | – | beim Speichern gesetzt |
@@ -89,19 +90,18 @@ Die App nimmt die erste vorhandene Quelle und zeigt sie an:
 **Annahme:** gängige Barista-Faustregeln, nicht belegt. An beiden Setups prüfen.
 
 ## Regeln
-- **R1 Zeit vor Geschmack:** Wenn die Zeit außerhalb Zielzeit ± 3 s liegt, dann gibt es nur einen Mahlgrad-Vorschlag (zu schnell → 1 Stufe feiner, zu langsam → 1 Stufe gröber).
+- **R1 Zeit vor Geschmack:** Wenn Daumen runter und die Zeit außerhalb Zielzeit ± 3 s liegt, dann gibt es nur einen Mahlgrad-Vorschlag (zu schnell → 1 Stufe feiner, zu langsam → 1 Stufe gröber).
 - **R2 Eine Änderung:** Wenn ein Vorschlag übernommen wird, dann genau eine Größe; eine zweite Übernahme ist gesperrt.
-- **R3 Sauer:** Wenn sauer und Zeit passt, dann Temperatur +1 Stufe bzw. +1 °C; ist die Temperatur am Maximum, dann Ausbeute +2 g.
-- **R4 Bitter:** Wenn bitter und Zeit passt, dann Temperatur −1 Stufe bzw. −1 °C; ist sie am Minimum, dann Ausbeute −2 g.
-- **R5 Wässrig:** Wenn wässrig, dann Dosis +0,5 g; beim Americano mit passender Basis (siehe R8) dann Wasser −20 g.
-- **R6 Zu intensiv:** Wenn zu intensiv, dann Ausbeute +2 g; beim Americano mit passender Basis dann Wasser +20 g.
-- **R7 Trocken:** Wenn trocken/pelzig, dann Hinweis „Verteilung und Tampen prüfen“ und Vorschlag 1 Stufe gröber.
-- **R8 Americano-Basis:** Wenn für Espresso mit gleichem Setup und gleicher Bohne bereits ein Rezept existiert, dann gilt die Basis als passend und Wasser-Vorschläge greifen; sonst wird die Espresso-Basis wie bei Espresso angepasst. [ZU BESTÄTIGEN]
-- **R9 Skalengrenze:** Wenn ein Vorschlag die Skala verlassen würde, dann greift die nächste Regel bzw. der Alternativvorschlag.
-- **R10 Rezept:** Wenn Daumen hoch, dann ersetzt der Bezug das Rezept dieser Kombination.
-- **R11 Pflichtfelder:** Wenn ein Pflichtfeld fehlt oder außerhalb der Skala liegt, dann wird es markiert und der Bezug lässt sich nicht speichern.
-- **R12 Bohnenalter:** Wenn Röstdatum < 7 Tage, dann Hinweis „Bohne sehr frisch, Ergebnisse können schwanken“; wenn > 6 Wochen, dann „Bohne älter, eher feiner mahlen“; ohne Röstdatum kein Hinweis.
-- **R13 Sicherung:** Wenn seit 30 Tagen nicht exportiert wurde, dann erinnert die App daran.
+- **R3 Sauer:** Wenn Daumen runter, sauer und Zeit passt, dann Temperatur +1 Stufe bzw. +1 °C; ist die Temperatur am Maximum, dann Ausbeute +2 g.
+- **R4 Bitter:** Wenn Daumen runter, bitter und Zeit passt, dann Temperatur −1 Stufe bzw. −1 °C; ist sie am Minimum, dann Ausbeute −2 g.
+- **R5 Ausgewogen, aber Daumen runter:** [OFFEN, siehe Offen Nr. 2]
+- **R6 Skalengrenze:** Wenn ein Vorschlag die Skala verlassen würde, dann greift die nächste Regel bzw. der Alternativvorschlag.
+- **R7 Rezept:** Wenn Daumen hoch, dann ersetzt der Bezug das Rezept dieser Kombination.
+- **R8 Pflichtfelder:** Wenn ein Pflichtfeld fehlt oder außerhalb der Skala liegt, dann wird es markiert und der Bezug lässt sich nicht speichern.
+- **R9 Bohnenalter:** Wenn Röstdatum < 7 Tage, dann Hinweis „Bohne sehr frisch, Ergebnisse können schwanken“; wenn > 6 Wochen, dann „Bohne älter, eher feiner mahlen“; ohne Röstdatum kein Hinweis.
+- **R10 Sicherung:** Wenn seit 30 Tagen nicht exportiert wurde, dann erinnert die App daran.
+
+Beim Americano gelten dieselben Regeln für die Espresso-Basis; die Wassermenge wird nicht automatisch vorgeschlagen.
 
 **Annahme:** Regeln und Schrittweiten sind Faustregeln, an den eigenen Geräten zu prüfen.
 
@@ -120,17 +120,18 @@ Speicherung nur lokal im Browser, kein Personenbezug, keine Übertragung an Drit
 
 ## Testdaten und Testfälle
 Fünf bis sechs erfundene Bezüge über beide Setups und mindestens zwei Bohnen:
-- T1 Daumen hoch → beim nächsten Bezug erscheinen die Werte mit Herkunft „Rezept“ (R10).
-- T2 zu schnell und sauer → Vorschlag „feiner mahlen“, nicht Temperatur (R1).
-- T3 sauer, Zeit passt → Temperatur rauf (R3).
-- T4 Americano „wässrig“ ohne Espresso-Rezept → Dosis +0,5 g; mit Espresso-Rezept → Wasser −20 g (R5, R8).
-- T5 Bezug ohne Ausbeute → nicht speicherbar (R11).
-- T6 Americano ohne Wassermenge → nicht speicherbar (R11).
-- T7 Bohne ohne Röstdatum → kein Alters-Hinweis (R12).
+- T1 Daumen hoch → beim nächsten Bezug erscheinen die Werte mit Herkunft „Rezept“ (R7).
+- T2 zu schnell, sauer, Daumen runter → Vorschlag „feiner mahlen“, nicht Temperatur (R1).
+- T3 sauer, Zeit passt, Daumen runter → Temperatur rauf (R3).
+- T4 Americano bitter, Zeit passt, Daumen runter → Temperatur runter, kein Wasser-Vorschlag (R4).
+- T5 Bezug ohne Ausbeute → nicht speicherbar (R8).
+- T6 Americano ohne Wassermenge → nicht speicherbar (R8).
+- T7 Bohne ohne Röstdatum → kein Alters-Hinweis (R9).
+- T8 Bezug ohne Geschmacksauswahl oder ohne Daumen → Bewertung nicht abschließbar (R8).
 
 ## Fertig, wenn
 - Ein Bezug mit allen Pflichtfeldern ist in unter einer Minute erfasst.
-- Alle Testfälle T1–T7 laufen wie beschrieben.
+- Alle Testfälle T1–T8 laufen wie beschrieben.
 - Es lässt sich immer nur eine Änderung übernehmen.
 - Export, Löschen der Browserdaten und Import stellen Setups, Bohnen und Bezüge vollständig wieder her.
 - Auf dem Smartphone vollständig bedienbar, per Tastatur nutzbar, Kontraste nach WCAG 2.1 AA.
@@ -139,13 +140,12 @@ Fünf bis sechs erfundene Bezüge über beide Setups und mindestens zwei Bohnen:
 Keine Anmeldung, keine Cloud-Synchronisation, keine Online-Datenbank oder Schnittstelle, keine Anbindung von Maschinen oder Waagen, keine KI-Geschmacksanalyse, keine Milchschaum-Rezepte, keine Statistiken im ersten Wurf.
 
 ## Später
-Ristretto, Lungo; Milchgetränke (nur Espresso-Basis); weitere Setups frei anlegen.
+Weitere Geschmacksangaben (wässrig, zu intensiv, trocken) mit eigenen Regeln, Wasser-Vorschläge für Americano; Ristretto, Lungo; Milchgetränke (nur Espresso-Basis); weitere Setups frei anlegen.
 
 ## Offen
 1. **Teilen mit Dritten:** Vorschlag: Export/Import nur als Sicherung, Teilen später.
-2. **Bewertungsart:** Daumen hoch/runter mit Geschmack (so beschrieben) oder direkte Auswahl sauer/bitter/ausgewogen? Beeinflusst Oberfläche und Datenmodell.
+2. **Ausgewogen, aber Daumen runter:** Was schlägt die App vor (z. B. Dosis oder Ausbeute für mehr/weniger Intensität) – oder gar nichts?
 3. **Pflege:** zuständige Person und Vertretung.
 4. **Zielgruppe:** „Familienväter zwischen 30 und 55“ schließt andere aus. Vorschlag: nach Bedarf beschreiben („wenig Zeit am Morgen, will verlässlich guten Kaffee“).
-5. **R8 Americano-Basis** bestätigen.
-6. Mahlgrad-Skala der KitchenAid, Temperaturstufen der Dedica und Mühlenmodell Setup B am Gerät prüfen.
-7. Sobald eine zweite Person die App nutzt: Ablage und Plattform klären (Azure DevOps bzw. Freigabe für GitHub), volle Projektstruktur und Sicherheitsprüfung nachziehen.
+5. Mahlgrad-Skala der KitchenAid, Temperaturstufen der Dedica und Mühlenmodell Setup B am Gerät prüfen.
+6. Sobald eine zweite Person die App nutzt: Ablage und Plattform klären (Azure DevOps bzw. Freigabe für GitHub), volle Projektstruktur und Sicherheitsprüfung nachziehen.
